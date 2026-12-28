@@ -38,7 +38,9 @@ The resumed JSON starts with the restored policy. Compare the rows after step 24
 
 ## How one session works
 
-The prompt is a single station token. A frozen 12 × 12 matrix gives the next local stop the highest logit, with lower scores for farther stations. A [LoRA](https://github.com/microsoft/LoRA) update adds $BA$ to that matrix. The adapter has two factors of shapes 12 × 2 and 2 × 12, for 48 trainable values. The initial $B$ is zero, so predictions initially match the original timetable.
+![The frozen timetable and a rank-2 adapter produce route scores. Adam trains the adapter on express labels, then on scored samples. A checkpoint preserves the session between rounds.](docs/architecture.svg)
+
+The prompt is a single station token. A frozen $`12 \times 12`$ matrix gives the next local stop the highest logit, with lower scores for farther stations. A [LoRA](https://github.com/microsoft/LoRA) update adds $`BA`$ to that matrix. The adapter factors $`B`$ and $`A`$ have shapes $`12 \times 2`$ and $`2 \times 12`$, for 48 trainable values. Setting $`B = 0`$ at initialization preserves the original timetable.
 
 1. For ten steps, `forward_backward` accumulates cross-entropy gradients and `optim_step` applies Adam to the factors. The fixed matrix never enters the optimizer.
 2. Each round, `sample` draws 16 answers per station and records their log probabilities. The reward function gives one point for the correct destination and a quarter point for an adjacent station.
@@ -46,22 +48,6 @@ The prompt is a single station token. A frozen 12 × 12 matrix gives the next lo
 4. Sample again from the updated policy. Change `reward` in `train.py` to explore a different incentive. This one-token GRPO-style exercise omits a reference-model KL penalty.
 
 ## Code map
-
-```mermaid
-flowchart LR
-    Labels[Express timetable] --> CE[Cross entropy]
-    CE --> FB[forward_backward]
-    FB --> Adam[optim_step]
-    Adam --> Policy[Frozen base plus LoRA]
-    Policy --> Sample[sample]
-    Sample --> Reward[Score per station]
-    Reward --> Clip[Grouped clipped loss]
-    Clip --> FB
-    Policy --> Stats[Probability and greedy route]
-    Adam --> Save[Checkpoint]
-    Save --> Restore[Restore session]
-    Restore --> Policy
-```
 
 | File | Responsibility |
 | --- | --- |
