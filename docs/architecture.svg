@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="928" viewBox="0 0 960 928" role="img" aria-labelledby="title desc">
+  <title id="title">Teaching a local train to skip one station</title>
+  <desc id="desc">The route policy adds a rank-two LoRA adapter to a frozen timetable. Adam trains the factors on ten supervised steps, then reuses each scored group of samples for two clipped updates. The updated policy draws the next group. At round boundaries the adapter, optimizer, step and sampling state can be saved and restored. The report tracks express probability and greedy destinations.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; font-size: 24px; font-weight: 700; text-anchor: middle; fill: #f1f5fc; }
+    .head { font-size: 29px; letter-spacing: -0.6px; }
+    .note { font-size: 20px; font-weight: 400; fill: #c0cfe2; }
+    .label { font-size: 19px; font-weight: 600; }
+    .ink { fill: #10213a; }
+    .mint { fill: #57e0cb; }
+    .blue { fill: #8eb5ff; }
+    .feedback { fill: #ffad79; }
+    .line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+  </style>
+  <rect x="1" y="1" width="958" height="926" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <g>
+    <rect x="288" y="23" width="384" height="60" rx="30" fill="#dae8fa"/>
+    <g fill="none" stroke="#0a9f8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="321" y="35" width="30" height="30" rx="7"/>
+      <path d="M322 52h28M336 36v15M328 65l-5 6m21-6 5 6m-20-13h1m12 0h1"/>
+    </g>
+    <text class="ink" x="506" y="61">12 starting stations</text>
+    <path class="line" d="M440 83q0 21-20 21H257q-20 0-20 20" stroke="#57e0cb"/>
+    <path d="M230 122h14l-7 12z" fill="#57e0cb"/>
+    <path class="line" d="M520 83q0 21 20 21h138q20 0 20 20" stroke="#8eb5ff"/>
+    <path d="M691 122h14l-7 12z" fill="#8eb5ff"/>
+  </g>
+  <g>
+    <text class="mint head" x="237" y="164">Frozen timetable</text>
+    <text class="note" x="237" y="194">The base favors the next stop.</text>
+    <text class="label mint" x="237" y="233">Express target</text>
+    <path d="M104 277C143 230 331 230 370 277" class="line" stroke="#57e0cb"/>
+    <path d="M363 279l13 4-4-14z" fill="#57e0cb"/>
+    <path d="M98 300H377" stroke="#31485e" stroke-width="7"/>
+    <path d="M97 300H202" class="line" stroke="#c0cfe2"/>
+    <path d="M201 293v14l12-7z" fill="#c0cfe2"/>
+    <circle cx="97" cy="300" r="22" fill="#20344a" stroke="#869eb9" stroke-width="2"/>
+    <circle cx="237" cy="300" r="22" fill="#20344a" stroke="#c0cfe2" stroke-width="2"/>
+    <circle cx="377" cy="300" r="22" fill="#113b3c" stroke="#57e0cb" stroke-width="2.5"/>
+    <text x="97" y="308">11</text><text x="237" y="308">0</text><text x="377" y="308">1</text>
+    <text class="note" x="97" y="351">Start</text><text class="note" x="237" y="351">Local</text><text class="note" x="377" y="351">Express</text>
+  </g>
+  <g>
+    <text class="blue head" x="698" y="164">Rank-2 adapter</text>
+    <text class="note" x="698" y="194">Only the 48 values in B and A learn.</text>
+    <g fill="#8eb5ff">
+      <rect x="586" y="209" width="8" height="8" rx="2"/><rect x="596" y="209" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="219" width="8" height="8" rx="2"/><rect x="596" y="219" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="229" width="8" height="8" rx="2"/><rect x="596" y="229" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="239" width="8" height="8" rx="2"/><rect x="596" y="239" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="249" width="8" height="8" rx="2"/><rect x="596" y="249" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="259" width="8" height="8" rx="2"/><rect x="596" y="259" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="269" width="8" height="8" rx="2"/><rect x="596" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="279" width="8" height="8" rx="2"/><rect x="596" y="279" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="289" width="8" height="8" rx="2"/><rect x="596" y="289" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="299" width="8" height="8" rx="2"/><rect x="596" y="299" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="309" width="8" height="8" rx="2"/><rect x="596" y="309" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="586" y="319" width="8" height="8" rx="2"/><rect x="596" y="319" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="694" y="259" width="8" height="8" rx="2"/><rect x="694" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="704" y="259" width="8" height="8" rx="2"/><rect x="704" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="714" y="259" width="8" height="8" rx="2"/><rect x="714" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="724" y="259" width="8" height="8" rx="2"/><rect x="724" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="734" y="259" width="8" height="8" rx="2"/><rect x="734" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="744" y="259" width="8" height="8" rx="2"/><rect x="744" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="754" y="259" width="8" height="8" rx="2"/><rect x="754" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="764" y="259" width="8" height="8" rx="2"/><rect x="764" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="774" y="259" width="8" height="8" rx="2"/><rect x="774" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="784" y="259" width="8" height="8" rx="2"/><rect x="784" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="794" y="259" width="8" height="8" rx="2"/><rect x="794" y="269" width="8" height="8" rx="2" opacity=".55"/>
+      <rect x="804" y="259" width="8" height="8" rx="2"/><rect x="804" y="269" width="8" height="8" rx="2" opacity=".55"/>
+    </g>
+    <path class="line" d="M639 260l17 17m-17 0 17-17" stroke="#c0cfe2"/>
+    <text class="note" x="595" y="351">B (12 × 2)</text>
+    <text class="note" x="753" y="351">A (2 × 12)</text>
+  </g>
+  <g>
+    <path d="M237 367v29q0 23 22 23h25" class="line" stroke="#57e0cb"/>
+    <path d="M282 412v14l12-7z" fill="#57e0cb"/>
+    <path d="M698 367v29q0 23-22 23h-1" class="line" stroke="#8eb5ff"/>
+    <path d="M677 412v14l-12-7z" fill="#8eb5ff"/>
+    <rect x="298" y="378" width="364" height="82" rx="17" fill="#1e3148" stroke="#849ebb" stroke-width="1.8"/>
+    <text x="480" y="411">Route policy</text>
+    <text class="note" x="480" y="440">Add the two sets of logits</text>
+    <path d="M425 460v6q0 18-18 18H254q-18 0-18 18v6" class="line" stroke="#57e0cb"/>
+    <path d="M229 506h14l-7 12z" fill="#57e0cb"/>
+    <path d="M535 460v6q0 18 18 18h126q18 0 18 18v6" class="line" stroke="#8eb5ff"/>
+    <path d="M690 506h14l-7 12z" fill="#8eb5ff"/>
+  </g>
+  <g>
+    <rect x="39" y="522" width="394" height="115" rx="16" fill="#103533" stroke="#2b8076" stroke-width="1.8"/>
+    <text x="236" y="559" class="mint">Steps 1–10</text>
+    <text class="note" x="236" y="590">Use cross-entropy to teach</text>
+    <text class="note" x="236" y="616">the two-stop express route.</text>
+    <rect x="494" y="522" width="406" height="115" rx="16" fill="#192e50" stroke="#466a9d" stroke-width="1.8"/>
+    <text x="697" y="559" class="blue">After step 10</text>
+    <text class="note" x="697" y="590">Score 16 samples per station.</text>
+    <text class="note" x="697" y="616">Reuse each group for two updates.</text>
+    <path d="M236 637v59q0 18 18 18h23" class="line" stroke="#57e0cb"/>
+    <path d="M275 707v14l12-7z" fill="#57e0cb"/>
+    <path d="M697 637v59q0 18-13 18h-2" class="line" stroke="#8eb5ff"/>
+    <path d="M684 707v14l-12-7z" fill="#8eb5ff"/>
+    <rect x="290" y="674" width="379" height="80" rx="16" fill="#1e3148" stroke="#849ebb" stroke-width="1.8"/>
+    <text x="480" y="707">Adam updates B and A</text>
+    <text class="note" x="480" y="736">Keep the same optimizer state</text>
+    <path d="M668 735h235q23 0 23-23V291q0-23-23-23h-55" class="line" stroke="#ffad79" stroke-dasharray="8 8"/>
+    <path d="M850 261v14l-12-7z" fill="#ffad79"/>
+    <text x="812" y="715" class="feedback label">Next step</text>
+  </g>
+  <g>
+    <path class="line" d="M480 754v13q0 17-17 17H248q-18 0-18 18v3M480 754v13q0 17 17 17h203q18 0 18 18v3" stroke="#c0cfe2"/>
+    <path d="M223 803h14l-7 12zM711 803h14l-7 12z" fill="#c0cfe2"/>
+    <rect x="34" y="819" width="392" height="82" rx="41" fill="#dae8fa"/>
+    <text x="230" y="853" class="ink">Measure the route</text>
+    <text x="230" y="880" class="label ink">Express probability and greedy stops</text>
+    <rect x="509" y="819" width="418" height="82" rx="41" fill="#dae8fa"/>
+    <text x="718" y="853" class="ink">Save and resume</text>
+    <text x="718" y="880" class="label ink">Adapter, Adam, step and random state</text>
+  </g>
+</svg>
